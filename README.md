@@ -2,7 +2,9 @@
 
 > **The "Northwind Traders" of consumer electronics e-commerce for AI and Data Science.**
 
-TechHeaven is an open-source, production-quality Bagisto 2.x e-commerce reference implementation. It is **not a real store** — it is a richly-seeded reference dataset for building and demonstrating AI, ML, and Data Science applications.
+TechHeaven is an open-source reference platform for ecommerce AI and data work, built on Bagisto 2.x. It models a fictional electronics retailer with a full catalogue, order history and help centre. All customer, order and review records are synthetic, so no client data is involved.
+
+[DATA.md](DATA.md) lists the exact record counts, how the data was made and what it cannot show. Read it before you draw a conclusion from this data.
 
 ---
 
@@ -14,13 +16,11 @@ TechHeaven is a fully seeded consumer electronics retailer with:
 |---|---|
 | Product categories | 62 (15 parents + 47 children) |
 | Brands | 43 |
-| Products | ~320 (real SKUs, specs, pricing) |
+| Products | 291 (real product names, synthetic prices and stock) |
 | Customers | 1,000 |
-| Orders | 5,000 (18 months of history) |
-| Reviews | 5,000 |
+| Orders | 5,000 (18 months, five per customer) |
+| Reviews | 5,000 (built from 59 comments) |
 | CMS Pages | 17 |
-
-The data is crafted to power real AI/ML projects, not just fill a database.
 
 ---
 
@@ -29,7 +29,7 @@ The data is crafted to power real AI/ML projects, not just fill a database.
 **Requirements:** Docker, Docker Compose, Composer
 
 ```bash
-git clone https://github.com/your-org/techheaven-reference-platform.git
+git clone https://github.com/Nub-Labs/techheaven-reference-platform.git
 cd techheaven-reference-platform
 ./setup.sh
 ```
@@ -38,7 +38,7 @@ cd techheaven-reference-platform
 1. Download Bagisto 2.4.7 via Composer into `./bagisto/`
 2. Sync the custom seeders
 3. Build the Docker image and start all services
-4. On first boot: run migrations and seed all TechHeaven data (~12–15 min)
+4. On first boot: run migrations and seed all TechHeaven data (~12-15 min)
 
 Access the store at **http://localhost** and the admin at **http://localhost/admin**
 
@@ -103,6 +103,7 @@ techheaven-reference-platform/
 │       ├── ReviewSeeder.php
 │       ├── CouponSeeder.php
 │       └── ContentSeeder.php
+├── data/                       # Versioned JSON files, described in DATA.md
 ├── scripts/
 │   └── export-data.sh          # Exports MySQL → exports/*.csv
 └── exports/                    # CSV output (bind-mounted from container)
@@ -110,19 +111,17 @@ techheaven-reference-platform/
 
 ---
 
-## AI/ML Use Cases
+## What It Is Good For
 
-TechHeaven is designed as a reference dataset for common AI/ML applications:
-
-| Use Case | Dataset |
-|---|---|
-| **Customer Segmentation (RFM + K-Means)** | `customer_rfm.csv` |
-| **Market Basket Analysis (Apriori/FP-Growth)** | `market_basket.csv` |
-| **Recommendation System (Collaborative Filtering)** | `order_items.csv` + `reviews.csv` |
-| **RAG Customer Support AI** | `products.csv` + CMS pages |
-| **AI Voice Agent Commerce** | Full product catalogue |
-| **Churn Prediction** | `customer_rfm.csv` + `orders.csv` |
-| **Inventory Demand Forecasting** | `monthly_product_sales.csv` |
+| Use | Suitable | Data |
+|---|---|---|
+| Support assistant over help pages (RAG) | Yes | `data/knowledge_base/`, `data/catalog/` |
+| Product search | Yes, for building. The questions need human relevance labels | `data/catalog/` |
+| Checking that a pipeline runs end to end | Yes | All files |
+| Recommendations and market basket analysis | Code only. The patterns were written into the script | `data/transactions/` |
+| Sentiment analysis | Code only. Comments repeat and match their rating | `data/reviews/` |
+| Demand forecasting | Code only. The season was added by the script | `data/transactions/` |
+| Customer segmentation and churn | No. Every customer has five orders | |
 
 ### Export Data for ML
 
@@ -131,7 +130,7 @@ make export
 ls exports/
 ```
 
-This generates CSV files ready for pandas, Jupyter, or any ML pipeline.
+This writes CSV files from your own running store. They have no header row, and commas inside text are not quoted. For repeatable work, use the versioned JSON files in `data/`.
 
 ---
 
@@ -194,4 +193,4 @@ The `.installed` flag at `storage/app/.installed` prevents automatic re-seeding 
 
 ## Licence
 
-MIT — free to use, modify, and distribute for any purpose including commercial use. Attribution appreciated but not required.
+MIT - free to use, modify, and distribute for any purpose including commercial use. Attribution appreciated but not required.
