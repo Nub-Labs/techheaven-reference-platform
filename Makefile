@@ -93,7 +93,7 @@ reseed: ## Drop, migrate, and reseed everything from scratch
 fresh-seed: reseed ## Alias for reseed
 
 export: ## Export all data to exports/ directory as CSV
-	docker compose exec app bash /var/www/html/exports/export-data.sh
+	docker compose exec -T app bash -s < scripts/export-data.sh
 
 # ─── Health & Status ─────────────────────────────────────────────────────────
 
