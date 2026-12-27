@@ -2,7 +2,7 @@
 
 > **The "Northwind Traders" of consumer electronics e-commerce for AI and Data Science.**
 
-TechHeaven is an open-source demo store built on Bagisto 2.x. It is **not a real store and not a client**. All customers, orders and reviews are generated, so that AI and data examples can share one realistic system.
+TechHeaven is an open-source reference platform for ecommerce AI and data work, built on Bagisto 2.x. It models a fictional electronics retailer with a full catalogue, order history and help centre. All customer, order and review records are synthetic, so no client data is involved.
 
 [DATA.md](DATA.md) lists the exact record counts, how the data was made and what it cannot show. Read it before you draw a conclusion from this data.
 
@@ -16,7 +16,7 @@ TechHeaven is a fully seeded consumer electronics retailer with:
 |---|---|
 | Product categories | 62 (15 parents + 47 children) |
 | Brands | 43 |
-| Products | 291 (real product names, demo prices and stock) |
+| Products | 291 (real product names, synthetic prices and stock) |
 | Customers | 1,000 |
 | Orders | 5,000 (18 months, five per customer) |
 | Reviews | 5,000 (built from 59 comments) |
